@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Risk Evaluation Results</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body { background-color: #031427; color: #d3e4fe; font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-8 text-white">
+    <div class="max-w-md w-full bg-[#102034] p-8 rounded-lg shadow-xl border border-[#26364a] text-center">
+        <h1 class="text-3xl font-bold mb-4 text-[#bec6e0]">Result Summary</h1>
+        
+        <div class="mb-6">
+            <h2 class="text-xl text-[#c6c6cd]">Applicant: <span class="font-bold text-white">{{ user_info.name }}</span></h2>
+            <p class="text-sm text-gray-400 mt-2">Age: {{ user_info.age }} | Loan Amount: ${{ user_info.loan_amount }}</p>
+        </div>
+
+        <div class="bg-[#000f21] p-6 rounded-lg mb-6 border border-[#26364a]">
+            <!-- Mock prediction since we aren't calling the API here yet -->
+            <h3 class="text-lg font-bold mb-2">Simulated Default Risk</h3>
+            <p class="text-4xl font-extrabold text-[#4edea3]">LOW</p>
+            <p class="text-sm mt-2 text-[#798098]">Proceed directly to the Risk Dashboard for deeper API-driven insights.</p>
+        </div>
+
+        <div class="space-y-3">
+            <a href="{{ url_for('main.index') }}" class="block w-full bg-[#26364a] hover:bg-[#1b2b3f] text-white font-bold py-3 px-4 rounded transition-colors text-center">
+                Evaluate Another
+            </a>
+            <!-- Link to the React frontend running on port 5173 -->
+            <a href="http://localhost:5173" class="block w-full bg-[#10B981] hover:bg-[#00a572] text-[#002113] font-bold py-3 px-4 rounded transition-colors text-center">
+                Go to Executive Dashboard
+            </a>
+        </div>
+    </div>
+</body>
+</html>

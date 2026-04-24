@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FinTech Risk Engine - Manual Assessment</title>
+    <!-- Use Tailwind via CDN for the Flask app styling for quick MVP -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body { background-color: #031427; color: #d3e4fe; font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen p-8 text-white">
+    <div class="max-w-2xl mx-auto bg-[#102034] p-8 rounded-lg shadow-xl shadow-black/50 border border-[#26364a]">
+        <h1 class="text-3xl font-bold mb-6 text-[#bec6e0]">Manual Risk Assessment</h1>
+        
+        <form method="POST" action="{{ url_for('main.index') }}" class="space-y-6">
+            {{ form.csrf_token }}
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Name</label>
+                    {{ form.name(class_="w-full bg-[#000f21] border border-[#26364a] rounded px-3 py-2 text-white focus:outline-none focus:border-[#4edea3]") }}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Age</label>
+                    {{ form.age(class_="w-full bg-[#000f21] border border-[#26364a] rounded px-3 py-2 text-white focus:outline-none focus:border-[#4edea3]") }}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Gender</label>
+                    {{ form.gender(class_="w-full bg-[#000f21] border border-[#26364a] rounded px-3 py-2 text-white focus:outline-none focus:border-[#4edea3]") }}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Education</label>
+                    {{ form.education(class_="w-full bg-[#000f21] border border-[#26364a] rounded px-3 py-2 text-white focus:outline-none focus:border-[#4edea3]") }}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Occupation</label>
+                    {{ form.occupation(class_="w-full bg-[#000f21] border border-[#26364a] rounded px-3 py-2 text-white focus:outline-none focus:border-[#4edea3]") }}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 border-t border-[#26364a] pt-4 mt-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Loan Amount ($)</label>
+                    {{ form.loan_amount(class_="w-full bg-[#000f21] border border-[#26364a] rounded px-3 py-2 text-white focus:outline-none focus:border-[#4edea3]") }}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Annual Income ($)</label>
+                    {{ form.annual_income(class_="w-full bg-[#000f21] border border-[#26364a] rounded px-3 py-2 text-white focus:outline-none focus:border-[#4edea3]") }}
+                </div>
+            </div>
+
+            <div class="pt-4">
+                {{ form.submit(class_="w-full bg-[#4edea3] hover:bg-[#00a572] text-[#002113] font-bold py-3 px-4 rounded transition-colors cursor-pointer") }}
+            </div>
+        </form>
+    </div>
+</body>
+</html>
